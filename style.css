@@ -1,0 +1,262 @@
+/* Global */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #111; color: #fff; font-family: Arial, sans-serif; }
+header { text-align: center; padding: 40px 20px; }
+header h1 { font-size: 36px; }
+header h1 span { color: #ffcb05; }
+header p { color: #aaa; margin-top: 10px; }
+
+/* Search */
+.search-section { display: flex; justify-content: center; gap: 10px; padding: 20px; }
+.search-section input { width: 300px; max-width: 100%; min-width: 0; padding: 12px; border: 1px solid #444; border-radius: 8px; background: #222; color: #fff; }
+.search-section button { padding: 12px 20px; background: #ffcb05; color: #171717; border: 0; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+/* Type filters */
+.filter-section { padding: 0 20px 20px; }
+.type-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 900px; margin: auto; }
+.type-filter-btn { border: 0; border-radius: 20px; padding: 8px 15px; color: #fff; font-weight: bold; cursor: pointer; opacity: .7; transition: opacity .2s, transform .2s; }
+.type-filter-btn:hover, .type-filter-btn.active { opacity: 1; transform: translateY(-2px); outline: 2px solid #fff; }
+.type-all { background: #555; }
+
+/* Cards */
+.pokemon-container { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 30px; max-width: 1200px; margin: auto; }
+.pokemon-card { position: relative; min-width: 0; background: #1e1e1e; border: 1px solid #333; border-radius: 15px; padding: 20px; text-align: center; cursor: pointer; transition: transform .3s, border-color .3s; }
+.pokemon-card:hover { transform: translateY(-8px); border-color: #ffcb05; }
+.pokemon-card img { width: 150px; height: 150px; max-width: 100%; object-fit: contain; }
+.pokemon-card h2 { margin: 10px 0; text-transform: capitalize; overflow-wrap: anywhere; }
+.pokemon-card p { color: #999; }
+.favorite-btn { position: absolute; top: 12px; right: 12px; border: 0; background: transparent; color: #777; font-size: 26px; cursor: pointer; transition: transform .2s, color .2s; }
+.favorite-btn:hover { transform: scale(1.15); }
+.favorite-btn.active { color: #ff4d6d; }
+.pokemon-types { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pokemon-type { display: inline-block; padding: 6px 15px; border-radius: 20px; margin-top: 10px; font-size: 13px; font-weight: bold; color: #fff; text-transform: capitalize; }
+.type-fire { background: #f08030; }
+.type-water { background: #6890f0; }
+.type-grass { background: #78c850; }
+.type-electric { background: #f8d030; color: #333; }
+.type-psychic { background: #f85888; }
+.type-ice { background: #98d8d8; color: #333; }
+.type-dragon { background: #7038f8; }
+.type-dark { background: #705848; }
+.type-fairy { background: #ee99ac; }
+.type-normal { background: #a8a878; }
+.type-fighting { background: #c03028; }
+.type-poison { background: #a040a0; }
+.type-ground { background: #e0c068; color: #333; }
+.type-flying { background: #a890f0; }
+.type-bug { background: #a8b820; }
+.type-rock { background: #b8a038; }
+.type-ghost { background: #705898; }
+.type-steel { background: #b8b8d0; color: #333; }
+
+/* Modal */
+.pokemon-modal { display: none; position: fixed; inset: 0; z-index: 1000; padding: 20px; place-items: center; }
+.pokemon-modal.show { display: grid; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .85); }
+.modal-content { position: relative; z-index: 1; width: 950px; max-width: 100%; max-height: 90vh; overflow-y: auto; background: #1e1e1e; border: 2px solid #ffcb05; border-radius: 20px; padding: 35px; color: #fff; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); animation: modal-in .3s ease; }
+@keyframes modal-in { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+.close-modal { position: absolute; top: 15px; right: 20px; border: 0; background: transparent; color: #fff; font-size: 32px; cursor: pointer; }
+.close-modal:hover { color: #ffcb05; }
+.modal-header { margin-bottom: 20px; padding-right: 35px; }
+.modal-header p { color: #aaa; font-size: 18px; }
+.modal-header h2 { font-size: 32px; text-transform: capitalize; margin-top: 8px; overflow-wrap: anywhere; }
+.modal-image { display: flex; justify-content: center; align-items: center; min-height: 260px; margin: 15px 0; }
+.modal-image img { width: 280px; height: 280px; max-width: 100%; object-fit: contain; }
+.modal-types { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.modal-types .pokemon-type { width: auto; min-width: 85px; margin: 0; padding: 8px 15px; text-align: center; flex-shrink: 0; }
+.modal-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin-top: 25px; }
+.info-box { background: #292929; border: 1px solid #383838; border-radius: 12px; padding: 20px; text-align: center; }
+.info-box p { color: #aaa; margin-bottom: 8px; }
+.info-box h3 { font-size: 22px; }
+.modal-abilities { background: #292929; border-radius: 12px; padding: 20px; margin-top: 15px; text-align: center; }
+.modal-abilities h3 { color: #ffcb05; margin-bottom: 10px; }
+.modal-abilities p { color: #ddd; overflow-wrap: anywhere; }
+.modal-stats { margin-top: 30px; }
+.modal-stats h3 { color: #ffcb05; margin-bottom: 20px; text-align: center; }
+#modalStats { display: flex; flex-direction: column; gap: 14px; }
+.stat-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 40px; align-items: center; gap: 15px; }
+.stat-name { color: #aaa; font-size: 14px; }
+.stat-bar { height: 12px; background: #383838; border-radius: 20px; overflow: hidden; }
+.stat-fill { height: 100%; background: #ffcb05; border-radius: 20px; transition: width .5s ease; }
+.stat-value { text-align: right; font-weight: bold; }
+
+/* Responsive */
+@media (max-width: 768px) { .pokemon-container { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .modal-content { padding: 22px; max-height: 92vh; } .modal-header h2 { font-size: 26px; } .modal-image img { width: 200px; height: 200px; } .stat-row { grid-template-columns: 75px minmax(0, 1fr) 30px; gap: 8px; } .stat-name { font-size: 12px; } .info-box { padding: 14px; } }
+@media (max-width: 480px) { .pokemon-container { grid-template-columns: minmax(0, 1fr); padding: 20px; } .search-section { padding: 15px; } }
+
+/* บังคับจัดรูป Pokémon กลาง Popup */
+.pokemon-modal .modal-content .modal-image {
+    display: flex;
+    width: 100%;
+    min-height: 0;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.pokemon-modal .modal-content .modal-image img {
+    display: block;
+    width: 280px;
+    height: 280px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* จัดชื่อและธาตุ */
+.pokemon-modal .modal-header {
+    text-align: center;
+    padding-right: 0;
+}
+
+.pokemon-modal .modal-types {
+    justify-content: center;
+}
+
+/* ปรับขนาด Popup */
+.pokemon-modal .modal-content {
+    width: min(650px, 100%);
+}
+
+.modal-abilities {
+    margin-top: 20px;
+    padding: 20px;
+    background: #292929;
+    border-radius: 15px;
+}
+
+.modal-abilities h3 {
+    text-align: center;
+    color: #ffcb05;
+    margin-bottom: 20px;
+}
+
+.moves-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+/* Moves Container */
+.moves-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+/* Move Card */
+.move-item {
+    --move-color: #a8a878;
+
+    background: #202329;
+    border: 1px solid var(--move-color);
+    border-radius: 14px;
+    padding: 15px;
+
+    color: #fff;
+    text-align: left;
+
+    transition: 0.25s ease;
+}
+
+.move-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 18px var(--move-color);
+}
+
+/* Move Name */
+.move-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.move-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--move-color);
+    color: #111;
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.move-name {
+    font-size: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* Move Type */
+.move-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.move-type {
+    color: var(--move-color);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.move-arrow {
+    color: #888;
+}
+
+/* Type Colors */
+.move-item[data-type="normal"]   { --move-color: #a8a878; }
+.move-item[data-type="fire"]     { --move-color: #f08030; }
+.move-item[data-type="water"]    { --move-color: #6890f0; }
+.move-item[data-type="grass"]    { --move-color: #78c850; }
+.move-item[data-type="electric"] { --move-color: #f8d030; }
+.move-item[data-type="ice"]      { --move-color: #98d8d8; }
+.move-item[data-type="fighting"] { --move-color: #c03028; }
+.move-item[data-type="poison"]   { --move-color: #a040a0; }
+.move-item[data-type="ground"]   { --move-color: #e0c068; }
+.move-item[data-type="flying"]   { --move-color: #a890f0; }
+.move-item[data-type="psychic"]  { --move-color: #f85888; }
+.move-item[data-type="bug"]      { --move-color: #a8b820; }
+.move-item[data-type="rock"]     { --move-color: #b8a038; }
+.move-item[data-type="ghost"]    { --move-color: #705898; }
+.move-item[data-type="dragon"]   { --move-color: #7038f8; }
+.move-item[data-type="dark"]     { --move-color: #705848; }
+.move-item[data-type="steel"]    { --move-color: #b8b8d0; }
+.move-item[data-type="fairy"]    { --move-color: #ee99ac; }
+
+/* Mobile */
+@media (max-width: 480px) {
+    .moves-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.move-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.5;
+}
+
+
+/* ซ่อน Scrollbar ของ Popup แต่ยังเลื่อนได้ */
+.modal-content {
+    overflow-y: auto;
+    scrollbar-width: none;       /* Firefox */
+    -ms-overflow-style: none;    /* Edge รุ่นเก่า */
+}
+
+/* Chrome, Edge, Safari */
+.modal-content::-webkit-scrollbar {
+    display: none;
+}

@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Pokédex</title>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Pokémon <span>Pokédex</span></h1>
+        <p>Explore the world of Pokémon</p>
+    </header>
+
+        <main>
+            <section class="search-section">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search Pokémon..."
+                >
+                <button id="searchBtn">Search</button>
+            </section>
+
+            <section class="filter-section">
+                <div id="typeFilters" class="type-filters"></div>
+            </section>
+
+            <section class="pokemon-container" id="pokemonContainer">
+            </section>
+        </main>
+
+    <div id="pokemonModal" class="pokemon-modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+
+    <article class="modal-content" role="dialog" aria-modal="true">
+        <button id="closeModal" class="close-modal" aria-label="ปิด">×</button>
+        <img id="modalImage" alt="">
+        <p id="modalNumber"></p>
+        <h2 id="modalName"></h2>
+        <div id="modalTypes"></div>
+        <!-- ข้อมูลทั่วไป -->
+<div class="modal-info">
+    <div class="info-box">
+        <p>Height</p>
+        <h3 id="modalHeight">-</h3>
+    </div>
+
+    <div class="info-box">
+        <p>Weight</p>
+        <h3 id="modalWeight">-</h3>
+    </div>
+</div>
+
+<div class="modal-abilities">
+    <h3>Pokémon Moves</h3>
+    <div id="modalMoves" class="moves-grid"></div>
+</div>
+
+<div class="modal-stats">
+    <h3>Base Stats</h3>
+    <div id="modalStats"></div>
+</div>
+
+    </article>
+    
+    </div>
+
+
+<div id="pokemonModal" class="pokemon-modal" aria-hidden="true">
+
+    <div class="modal-backdrop"></div>
+
+    <article class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalName">
+
+        <button id="closeModal" class="close-modal">×</button>
+
+        <!-- ส่วนหัว -->
+        <div class="modal-header">
+            <p id="modalNumber"></p>
+            <h2 id="modalName"></h2>
+        </div>
+
+        <!-- รูป Pokémon -->
+        <div class="modal-image">
+            <img id="modalImage" alt="">
+        </div>
+
+        <!-- ธาตุ Pokémon -->
+        <div id="modalTypes" class="modal-types"></div>
+
+        <!-- ข้อมูลทั่วไป -->
+        <div class="modal-info">
+            <div class="info-box">
+                <p>Height</p>
+                <h3 id="modalHeight">-</h3>
+            </div>
+
+            <div class="info-box">
+                <p>Weight</p>
+                <h3 id="modalWeight">-</h3>
+            </div>
+        </div>
+
+        <!-- ความสามารถ -->
+        <div class="modal-abilities">
+            <h3>Abilities</h3>
+            <p id="modalAbilities">-</p>
+        </div>
+
+        <!-- ค่าสถานะ -->
+        <div class="modal-stats">
+            <h3>Base Stats</h3>
+            <div id="modalStats"></div>
+        </div>
+
+    </article>
+</div>
+
+
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
